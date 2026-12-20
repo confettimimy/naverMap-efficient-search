@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>naverMap-efficient-search</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main>
+  <h1>naverMap-efficient-search</h1>
+  <p class="lead">강남권·과천·판교의 음식점, 카페, 활동을 카페·블로그 리뷰 많은 순으로 봅니다. 네이버 공식 서비스가 아닙니다.</p>
+
+  {% if billing_warning %}<p class="error" role="alert">🔴 {{ billing_warning }}</p>{% endif %}
+
+  {% if sample_mode %}
+  <p class="notice">샘플 모드입니다. 표시되는 장소는 실제 장소가 아닙니다. <code>.env</code>에 네이버 API 키를 넣으면 실제 장소가 나옵니다.</p>
+  {% endif %}
+
+  <form method="get" action="/">
+    <label>지역
+      <select name="area">
+        {% for name in areas %}<option {% if name == area %}selected{% endif %}>{{ name }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>카테고리
+      <select name="category">
+        {% for name in categories %}<option {% if name == category %}selected{% endif %}>{{ name }}</option>{% endfor %}
+      </select>
+    </label>
+    <button>찾기</button>
+  </form>
+
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+
+  {% for title, places in groups %}
+  <section>
+    <h2>{{ title }}</h2>
+    {% if places %}
+    <ol>
+      {% for place in places %}
+      <li>
+        <span class="rank">{{ loop.index }}</span>
+        {% if place.url %}<a href="{{ place.url }}" target="_blank" rel="noopener">{{ place.name }}</a>
+        {% else %}<strong>{{ place.name }}</strong>{% endif %}
+        <p class="detail">{{ place.category }} · {{ place.address }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+    {% else %}<p class="detail">검색된 장소가 없습니다.</p>{% endif %}
+  </section>
+  {% endfor %}
+
+  {% if groups %}<p class="detail">순서는 네이버 카페·블로그 리뷰 개수 기준이며, 항목마다 최대 5곳이 나옵니다.</p>{% endif %}
+</main>
+</body>
+</html>
