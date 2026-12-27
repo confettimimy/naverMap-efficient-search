@@ -5,7 +5,7 @@ from datetime import date
 from pathlib import Path
 from typing import Optional
 
-DAILY_CALL_LIMIT = 300  # 전체 지역 보기는 9회, 지역 하나는 최대 5회 호출한다.
+DAILY_CALL_LIMIT = 300  # 전체 지역 보기는 14회, 지역 하나는 최대 5회 호출한다.
 WARNING_AT = 240  # 이 횟수부터 화면에 빨간 경고를 띄운다.
 USAGE_FILE = Path(__file__).parent.parent / ".usage.json"
 

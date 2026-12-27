@@ -1,6 +1,6 @@
 # naverMap-efficient-search
 
-강남권·과천·판교의 음식점, 카페, 활동을 지역마다 리뷰 많은 순으로 나열하는 웹앱. FastAPI + Jinja2, Python 3.9 호환.
+강남권·과천·판교·서현·별내·석계·태릉입구의 음식점, 카페, 술집, 활동을 지역마다 리뷰 많은 순으로 나열하는 웹앱. FastAPI + Jinja2, Python 3.9 호환.
 
 - `app/data.py`: 지역, 카테고리, 검색어
 - `app/places.py`: 네이버 지역 검색 API 수집
